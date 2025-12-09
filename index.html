@@ -1,0 +1,1243 @@
+<!DOCTYPE html>    
+<html lang="en">    
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    <title>Select Recharge | Diamond Pins</title>    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">    
+    <style>    
+        * {    
+            margin: 0;    
+            padding: 0;    
+            box-sizing: border-box;    
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;    
+        }    
+        body {    
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);    
+            color: #fff;    
+            line-height: 1.4;    
+            min-height: 100vh;    
+            padding: 15px;    
+        }    
+        
+        .container {    
+            max-width: 900px;    
+            margin: 0 auto;    
+            background-color: rgba(255, 255, 255, 0.08);    
+            backdrop-filter: blur(10px);    
+            border-radius: 15px;    
+            overflow: hidden;    
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);    
+            border: 1px solid rgba(255, 255, 255, 0.1);    
+        }    
+        
+        .header {    
+            background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%);    
+            padding: 20px 25px;    
+            text-align: center;    
+            position: relative;    
+        }    
+        
+        .header h1 {    
+            font-size: 28px;    
+            font-weight: 700;    
+            letter-spacing: 1px;    
+            text-transform: uppercase;    
+        }    
+        
+        .content {    
+            padding: 20px;    
+        }    
+        
+        .how-to-pay-section {    
+            background: rgba(255, 193, 7, 0.1);    
+            border-radius: 10px;    
+            padding: 15px;    
+            margin-bottom: 20px;    
+            border: 1px solid rgba(255, 193, 7, 0.3);    
+            cursor: pointer;    
+            transition: all 0.3s;    
+        }    
+        
+        .how-to-pay-section:hover {    
+            background: rgba(255, 193, 7, 0.15);    
+            transform: translateY(-2px);    
+        }    
+        
+        .how-to-pay-header {    
+            display: flex;    
+            align-items: center;    
+            justify-content: space-between;    
+            margin-bottom: 10px;    
+        }    
+        
+        .how-to-pay-title {    
+            font-size: 18px;    
+            font-weight: 700;    
+            color: #ffcc00;    
+            display: flex;    
+            align-items: center;    
+            gap: 10px;    
+        }    
+        
+        .video-container {    
+            margin-top: 15px;    
+            display: none;    
+            animation: fadeIn 0.5s;    
+        }    
+        
+        .video-container.active {    
+            display: block;    
+        }    
+        
+        .video-wrapper {    
+            position: relative;    
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */    
+            height: 0;    
+            overflow: hidden;    
+            border-radius: 10px;    
+        }    
+        
+        .video-wrapper iframe {    
+            position: absolute;    
+            top: 0;    
+            left: 0;    
+            width: 100%;    
+            height: 100%;    
+            border: none;    
+        }    
+        
+        @keyframes fadeIn {    
+            from { opacity: 0; }    
+            to { opacity: 1; }    
+        }    
+        
+        .pin-list {    
+            display: flex;    
+            flex-direction: column;    
+            gap: 10px;    
+            margin-top: 15px;    
+        }    
+        
+        .pin-item {    
+            background: rgba(255, 255, 255, 0.07);    
+            border-radius: 10px;    
+            border: 1px solid rgba(255, 255, 255, 0.15);    
+            height: 35px;    
+            display: flex;    
+            align-items: center;    
+            justify-content: space-between;    
+            padding: 0 15px;    
+            transition: all 0.2s;    
+            width: 100%;    
+            cursor: pointer;    
+        }    
+        
+        .pin-item:hover {    
+            background: rgba(255, 255, 255, 0.12);    
+            border-color: rgba(255, 255, 255, 0.25);    
+        }    
+        
+        .pin-item.selected {    
+            background: rgba(0, 219, 222, 0.15);    
+            border-color: #00dbde;    
+            box-shadow: 0 0 10px rgba(0, 219, 222, 0.3);    
+        }    
+        
+        .pin-info {    
+            display: flex;    
+            align-items: center;    
+            gap: 15px;    
+            flex: 1;    
+        }    
+        
+        .pin-name {    
+            font-size: 15px;    
+            font-weight: 600;    
+            color: #fff;    
+            min-width: 150px;    
+        }    
+        
+        .stock-status {    
+            font-size: 12px;    
+            font-weight: 600;    
+            padding: 3px 10px;    
+            border-radius: 10px;    
+            text-transform: uppercase;    
+        }    
+        
+        .in-stock-tag {    
+            background-color: rgba(0, 200, 83, 0.2);    
+            color: #4caf50;    
+        }    
+        
+        .pin-price {    
+            display: flex;    
+            align-items: center;    
+            gap: 15px;    
+        }    
+        
+        .price {    
+            font-size: 16px;    
+            font-weight: 700;    
+            color: #00dbde;    
+            min-width: 60px;    
+            text-align: right;    
+        }    
+        
+        .checkbox-container {    
+            position: relative;    
+            width: 20px;    
+            height: 20px;    
+        }    
+        
+        .checkbox-container input {    
+            position: absolute;    
+            opacity: 0;    
+            width: 100%;    
+            height: 100%;    
+            cursor: pointer;    
+        }    
+        
+        .checkmark {    
+            position: absolute;    
+            top: 0;    
+            left: 0;    
+            width: 20px;    
+            height: 20px;    
+            background-color: rgba(255, 255, 255, 0.1);    
+            border: 2px solid rgba(255, 255, 255, 0.3);    
+            border-radius: 4px;    
+            transition: all 0.2s;    
+        }    
+        
+        .checkbox-container input:checked ~ .checkmark {    
+            background-color: #00dbde;    
+            border-color: #00dbde;    
+        }    
+        
+        .checkmark:after {    
+            content: "";    
+            position: absolute;    
+            display: none;    
+            left: 5px;    
+            top: 2px;    
+            width: 5px;    
+            height: 9px;    
+            border: solid white;    
+            border-width: 0 2px 2px 0;    
+            transform: rotate(45deg);    
+        }    
+        
+        .checkbox-container input:checked ~ .checkmark:after {    
+            display: block;    
+        }    
+        
+        .payment-section {    
+            margin-top: 25px;    
+            padding: 20px;    
+            background: rgba(0, 0, 0, 0.2);    
+            border-radius: 10px;    
+            display: none;    
+        }    
+        
+        .payment-section.active {    
+            display: block;    
+            animation: fadeIn 0.5s;    
+        }    
+        
+        .payment-title {    
+            font-size: 20px;    
+            font-weight: 700;    
+            margin-bottom: 15px;    
+            color: #00dbde;    
+            display: flex;    
+            align-items: center;    
+            gap: 10px;    
+        }    
+        
+        .payment-method {    
+            background: rgba(255, 255, 255, 0.07);    
+            border-radius: 10px;    
+            padding: 15px;    
+            margin-bottom: 20px;    
+            border: 1px solid rgba(255, 255, 255, 0.15);    
+        }    
+        
+        .method-title {    
+            font-size: 16px;    
+            font-weight: 600;    
+            margin-bottom: 10px;    
+            color: #ffcc00;    
+            display: flex;    
+            align-items: center;    
+            gap: 8px;    
+        }    
+        
+        .payment-details {    
+            padding: 10px 0;    
+        }    
+        
+        .payment-note {    
+            background: rgba(255, 193, 7, 0.1);    
+            border-left: 3px solid #ffc107;    
+            padding: 10px;    
+            margin: 15px 0;    
+            font-size: 13px;    
+            border-radius: 0 5px 5px 0;    
+        }    
+        
+        .bkash-number {    
+            background: rgba(0, 219, 222, 0.1);    
+            padding: 12px;    
+            border-radius: 8px;    
+            margin: 10px 0;    
+            font-weight: 700;    
+            font-size: 18px;    
+            text-align: center;    
+            border: 1px dashed #00dbde;    
+            display: flex;    
+            align-items: center;    
+            justify-content: center;    
+            gap: 10px;    
+        }    
+        
+        /* New CSS for copy icon */
+        .bkash-number-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .bkash-number-text {
+            color: #fff;
+            margin-right: 15px; /* Space between number and icon */
+        }
+        
+        .copy-icon {
+            cursor: pointer;
+            color: #00dbde;
+            font-size: 20px;
+            transition: color 0.2s;
+        }
+
+        .copy-icon:hover {
+            color: #ff416c;
+        }
+
+        /* End New CSS */
+
+        .form-group {    
+            margin-bottom: 15px;    
+        }    
+        
+        .form-group label {    
+            display: block;    
+            margin-bottom: 5px;    
+            font-size: 14px;    
+            font-weight: 600;    
+            display: flex;    
+            align-items: center;    
+            gap: 8px;    
+        }    
+        
+        .form-group input {    
+            width: 100%;    
+            padding: 10px 15px;    
+            background: rgba(255, 255, 255, 0.1);    
+            border: 1px solid rgba(255, 255, 255, 0.2);    
+            border-radius: 8px;    
+            color: white;    
+            font-size: 14px;    
+            transition: all 0.3s;    
+        }    
+        
+        .form-group input:focus {    
+            outline: none;    
+            border-color: #00dbde;    
+            box-shadow: 0 0 0 2px rgba(0, 219, 222, 0.2);    
+        }    
+        
+        .payment-btn {    
+            background: linear-gradient(90deg, #00b09b 0%, #96c93d 100%);    
+            color: white;    
+            border: none;    
+            padding: 12px 25px;    
+            border-radius: 8px;    
+            font-size: 16px;    
+            font-weight: 700;    
+            cursor: pointer;    
+            transition: all 0.3s;    
+            width: 100%;    
+            display: flex;    
+            align-items: center;    
+            justify-content: center;    
+            gap: 10px;    
+            margin-top: 10px;    
+        }    
+        
+        .payment-btn:hover:not(:disabled) {    
+            transform: translateY(-2px);    
+            box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);    
+        }    
+        
+        .payment-btn:disabled {    
+            opacity: 0.5;    
+            cursor: not-allowed;    
+        }    
+        
+        .footer {    
+            background-color: rgba(0, 0, 0, 0.3);    
+            padding: 15px 20px;    
+            border-top: 1px solid rgba(255, 255, 255, 0.1);    
+            display: flex;    
+            justify-content: space-between;    
+            align-items: center;    
+        }    
+        
+        .total-info {    
+            display: flex;    
+            align-items: center;    
+            gap: 20px;    
+        }    
+        
+        .selected-count {    
+            background-color: rgba(0, 219, 222, 0.2);    
+            padding: 5px 12px;    
+            border-radius: 15px;    
+            font-size: 13px;    
+            color: #00dbde;    
+            font-weight: 600;    
+        }    
+        
+        .total-price {    
+            font-size: 18px;    
+            font-weight: 700;    
+            color: #00dbde;    
+        }    
+        
+        .btn {    
+            background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%);    
+            color: white;    
+            border: none;    
+            padding: 10px 25px;    
+            border-radius: 8px;    
+            font-size: 15px;    
+            font-weight: 600;    
+            cursor: pointer;    
+            transition: all 0.2s;    
+            display: flex;    
+            align-items: center;    
+            gap: 8px;    
+        }    
+        
+        .btn:hover:not(:disabled) {    
+            transform: translateY(-2px);    
+            box-shadow: 0 5px 15px rgba(255, 75, 43, 0.3);    
+        }    
+        
+        .btn:disabled {    
+            opacity: 0.5;    
+            cursor: not-allowed;    
+        }    
+        
+        /* Success Animation */    
+        .success-overlay {    
+            position: fixed;    
+            top: 0;    
+            left: 0;    
+            right: 0;    
+            bottom: 0;    
+            background: rgba(0, 0, 0, 0.9);    
+            display: none;    
+            justify-content: center;    
+            align-items: center;    
+            z-index: 1000;    
+            flex-direction: column;    
+        }    
+        
+        .success-overlay.active {    
+            display: flex;    
+            animation: fadeInOverlay 0.5s;    
+        }    
+        
+        @keyframes fadeInOverlay {    
+            from { opacity: 0; }    
+            to { opacity: 1; }    
+        }    
+        
+        .success-container {    
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 100%);    
+            padding: 40px;    
+            border-radius: 20px;    
+            text-align: center;    
+            max-width: 500px;    
+            width: 90%;    
+            border: 1px solid rgba(0, 219, 222, 0.3);    
+            box-shadow: 0 15px 30px rgba(0, 219, 222, 0.2);    
+            animation: popIn 0.7s;    
+        }    
+        
+        @keyframes popIn {    
+            0% { transform: scale(0.5); opacity: 0; }    
+            100% { transform: scale(1); opacity: 1; }    
+        }    
+        
+        .success-icon {    
+            font-size: 80px;    
+            color: #4caf50;    
+            margin-bottom: 20px;    
+            animation: bounce 1s infinite alternate;    
+        }    
+        
+        @keyframes bounce {    
+            from { transform: translateY(0); }    
+            to { transform: translateY(-10px); }    
+        }    
+        
+        .success-title {    
+            font-size: 28px;    
+            font-weight: 700;    
+            margin-bottom: 15px;    
+            color: #4caf50;    
+        }    
+        
+        .success-message {    
+            font-size: 16px;    
+            margin-bottom: 20px;    
+            color: rgba(255, 255, 255, 0.8);    
+        }    
+        
+        .order-details {    
+            background: rgba(255, 255, 255, 0.05);    
+            border-radius: 10px;    
+            padding: 15px;    
+            margin: 20px 0;    
+            text-align: left;    
+        }    
+        
+        .order-row {    
+            display: flex;    
+            justify-content: space-between;    
+            padding: 8px 0;    
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);    
+        }    
+        
+        .order-row:last-child {    
+            border-bottom: none;    
+        }    
+        
+        .close-btn {    
+            background: linear-gradient(90deg, #00dbde 0%, #fc00ff 100%);    
+            color: white;    
+            border: none;    
+            padding: 12px 30px;    
+            border-radius: 8px;    
+            font-size: 16px;    
+            font-weight: 600;    
+            cursor: pointer;    
+            transition: all 0.3s;    
+            margin-top: 20px;    
+        }    
+        
+        .close-btn:hover {    
+            transform: translateY(-2px);    
+            box-shadow: 0 5px 15px rgba(0, 219, 222, 0.3);    
+        }    
+        
+        /* WhatsApp FAB CSS */    
+        .whatsapp-fab {    
+            position: fixed;    
+            bottom: 20px;    
+            right: 20px;    
+            width: 60px;    
+            height: 60px;    
+            background-color: #25D366;    
+            color: white;    
+            border-radius: 50%;    
+            text-align: center;    
+            line-height: 60px;    
+            font-size: 30px;    
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);    
+            z-index: 999;    
+            transition: transform 0.3s, box-shadow 0.3s;    
+        }    
+        
+        .whatsapp-fab:hover {    
+            transform: scale(1.05) translateY(-2px);    
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);    
+        }    
+        
+        /* Media Queries */    
+        @media (max-width: 768px) {    
+            .container {    
+                border-radius: 12px;    
+            }    
+            
+            .header {    
+                padding: 15px;    
+            }    
+            
+            .header h1 {    
+                font-size: 22px;    
+            }    
+            
+            .content {    
+                padding: 15px;    
+            }    
+            
+            .pin-name {    
+                min-width: 120px;    
+                font-size: 14px;    
+            }    
+            
+            .price {    
+                font-size: 14px;    
+                min-width: 50px;    
+            }    
+            
+            .footer {    
+                flex-direction: column;    
+                gap: 12px;    
+                padding: 12px 15px;    
+            }    
+            
+            .total-info {    
+                width: 100%;    
+                justify-content: space-between;    
+            }    
+            
+            .btn {    
+                width: 100%;    
+                justify-content: center;    
+            }    
+            
+            .success-container {    
+                padding: 25px;    
+                width: 95%;    
+            }    
+            
+            .success-icon {    
+                font-size: 60px;    
+            }    
+            
+            .success-title {    
+                font-size: 24px;    
+            }    
+            
+            .whatsapp-fab {    
+                width: 50px;    
+                height: 50px;    
+                font-size: 25px;    
+                line-height: 50px;    
+                bottom: 15px;    
+                right: 15px;    
+            }    
+        }    
+        
+        @media (max-width: 480px) {    
+            .pin-info {    
+                gap: 10px;    
+            }    
+            
+            .pin-name {    
+                min-width: 100px;    
+                font-size: 13px;    
+            }    
+            
+            .stock-status {    
+                font-size: 10px;    
+                padding: 2px 8px;    
+            }    
+            
+            .price {    
+                font-size: 13px;    
+                min-width: 40px;    
+            }
+            
+            .bkash-number-text {
+                margin-right: 10px;
+                font-size: 16px; 
+            }
+            .copy-icon {
+                font-size: 18px;
+            }
+        }    
+    </style>
+
+</head>    
+<body>    
+    <div class="container">    
+        <div class="header">    
+            <h1>পছন্দের প্যাক দেখুন</h1>    
+        </div>    
+        <div class="content">    
+            <div class="how-to-pay-section" id="howToPaySection">    
+                <div class="how-to-pay-header">    
+                    <div class="how-to-pay-title">    
+                        <i class="fas fa-question-circle"></i>    
+                        কিভাবে পেমেন্ট করবেন?    
+                    </div>    
+                    <div class="arrow">    
+                        <i class="fas fa-chevron-down" id="howToPayArrow"></i>    
+                    </div>    
+                </div>    
+                <p>কিভাবে আপনার পেমেন্ট সম্পূর্ণ করবেন তা জানতে এই ভিডিও টিউটোরিয়ালটি দেখুন।</p>    
+                
+                <div class="video-container" id="videoContainer">    
+                    <div class="video-wrapper">    
+                        <iframe     
+                            src="https://www.youtube.com/embed/AMDokZd7-HE?si=JVGGb4P3lIJNYhM9"     
+                            title="How to Pay Tutorial"     
+                            frameborder="0"     
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"     
+                            allowfullscreen>    
+                        </iframe>    
+                    </div>    
+                </div>    
+            </div>    
+            
+            <div class="pin-list">    
+                <div class="pin-item" data-id="1" data-price="40">    
+                    <div class="pin-info">    
+                        <div class="pin-name">25 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 40</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin1">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="2" data-price="40">    
+                    <div class="pin-info">    
+                        <div class="pin-name">50 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 40</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin2">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="3" data-price="147">    
+                    <div class="pin-info">    
+                        <div class="pin-name">115 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 147</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin3">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="4" data-price="147">    
+                    <div class="pin-info">    
+                        <div class="pin-name">240 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 147</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin4">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="5" data-price="742">    
+                    <div class="pin-info">    
+                        <div class="pin-name">610 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 742</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin5">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="6" data-price="742">    
+                    <div class="pin-info">    
+                        <div class="pin-name">1240 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 742</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin6">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="7" data-price="1484">    
+                    <div class="pin-info">    
+                        <div class="pin-name">2530 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 1484</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin7">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="8" data-price="1484">    
+                    <div class="pin-info">    
+                        <div class="pin-name">Weekly Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 1484</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin8">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="9" data-price="146">    
+                    <div class="pin-info">    
+                        <div class="pin-name">Monthly Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 146</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin9">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="10" data-price="146">    
+                    <div class="pin-info">    
+                        <div class="pin-name">Level Up Pass Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 146</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin10">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="11" data-price="110">    
+                    <div class="pin-info">    
+                        <div class="pin-name">20 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 110</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin11">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+                
+                <div class="pin-item" data-id="12" data-price="110">    
+                    <div class="pin-info">    
+                        <div class="pin-name">130 Diamond Pin</div>    
+                        <div class="stock-status in-stock-tag">In Stock</div>    
+                    </div>    
+                    <div class="pin-price">    
+                        <div class="price">৳ 110</div>    
+                        <div class="checkbox-container">    
+                            <input type="checkbox" id="pin12">    
+                            <span class="checkmark"></span>    
+                        </div>    
+                    </div>    
+                </div>    
+            </div>    
+            
+            <div class="payment-section" id="paymentSection">    
+                <div class="payment-title">    
+                    <i class="fas fa-credit-card"></i>    
+                    Payment Details    
+                </div>    
+                
+                <div class="payment-method">    
+                    <div class="method-title">    
+                        <i class="fas fa-mobile-alt"></i>    
+                        Payment Method: <span style="color: #00dbde;">bKash</span>    
+                    </div>    
+                    <div class="payment-details">    
+                        <p>এই নম্বরে **PAYMENT** করুন। **SEND MONEY** করলে হবে না। Bkash এপ এর Payment অপশন থেকে টাকা পাঠাতে হবে। যেমন Cash-out অপশন থাকে, তেমন একটা Payment অপশন আছে। **এই নাম্বারে পেমেন্ট করুন 👇**</p> 
+                        <div class="bkash-number">    
+                            <div class="bkash-number-container">
+                                <span class="bkash-number-text" id="bkashNumberText">01976967807</span>
+                                <i class="far fa-copy copy-icon" id="copyBkashNumber" title="কপি করুন"></i> 
+                            </div>
+                        </div>    
+                        <div class="payment-note">    
+                            <i class="fas fa-info-circle"></i>     
+                            টাকা পাঠানোর পরে, অনুগ্রহ করে আপনার পেমেন্টের বিবরণ দিয়ে নিচের ফর্মটি পূরণ করুন।
+                        </div>    
+                        
+                    </div>    
+                </div>    
+                
+                <form id="paymentForm">    
+                    <div class="form-group">    
+                        <label for="freeFireUID">    
+                            <i class="fas fa-gamepad"></i>    
+                            Free Fire UID    
+                        </label>    
+                        <input type="tel" id="freeFireUID" inputmode="numeric" pattern="\d{8,12}" placeholder="Enter your Free Fire UID (e.g., 1234567890)" required>    
+                    </div>    
+                    
+                    <div class="form-group">    
+                        <label for="senderNumber">    
+                            <i class="fas fa-user"></i>    
+                            Your bKash Number    
+                        </label>    
+                        <input type="tel" id="senderNumber" inputmode="numeric" pattern="01[3-9]\d{8}" placeholder="Enter your bKash number (01XXXXXXXXX)" required>    
+                    </div>    
+                    
+                    <div class="form-group">    
+                        <label for="transactionId">    
+                            <i class="fas fa-receipt"></i>    
+                            Transaction ID (TrxID)    
+                        </label>    
+                        <input type="text" id="transactionId" placeholder="Enter bKash Transaction ID" required>    
+                    </div>    
+                    
+                    <button type="submit" class="payment-btn" id="submitPaymentBtn">    
+                        <i class="fas fa-paper-plane"></i>    
+                        সাবমিট করুন    
+                    </button>    
+                </form>    
+            </div>    
+        </div>    
+        
+        <div class="footer">    
+            <div class="total-info">    
+                <div class="selected-count">    
+                    Selected: <span id="selectedItems">0</span>    
+                </div>    
+                <div class="total-price">    
+                    Total: ৳ <span id="totalPrice">0</span>    
+                </div>    
+            </div>    
+            <button class="btn" id="proceedBtn" disabled>    
+                <i class="fas fa-arrow-right"></i>    
+                পেমেন্ট করুন    
+            </button>    
+        </div>    
+    </div>    
+    
+    <div class="success-overlay" id="successOverlay">    
+        <div class="success-container">    
+            <div class="success-icon">    
+                <i class="fas fa-check-circle"></i>    
+            </div>    
+            <div class="success-title">অর্ডার সফল!</div>    
+            <div class="success-message">    
+                আপনার অর্ডার সফলভাবে সম্পন্ন হয়েছে। আপনি ৫-১০ মিনিটের মধ্যে আপনার ডায়মন্ড পেয়ে যাবেন।    
+            </div>    
+            
+            <div class="order-details">    
+                <div class="order-row">    
+                    <span>অর্ডার আইডি:</span>    
+                    <span id="orderId">#ORD-<span id="orderNumber">00000</span></span>    
+                </div>    
+                <div class="order-row">    
+                    <span>ফ্রি ফায়ার ইউআইডি:</span>    
+                    <span id="successUID">0000000000</span>    
+                </div>    
+                <div class="order-row">    
+                    <span>মোট পরিমাণ:</span>    
+                    <span>৳ <span id="successTotal">0</span></span>    
+                </div>    
+                <div class="order-row">    
+                    <span>পেমেন্ট মাধ্যম:</span>    
+                    <span>bKash</span>    
+                </div>    
+                <div class="order-row">    
+                    <span>স্ট্যাটাস:</span>    
+                    <span style="color: #4caf50;">প্রক্রিয়াকরণ চলছে</span>    
+                </div>    
+            </div>    
+            
+            <button class="close-btn" id="closeSuccessBtn">    
+                <i class="fas fa-times"></i>    
+                বন্ধ করুন    
+            </button>    
+        </div>    
+    </div>    
+
+    <a href="https://wa.me/8801976967807" class="whatsapp-fab" target="_blank">    
+        <i class="fab fa-whatsapp"></i>    
+    </a>
+
+    <script>    
+        document.addEventListener('DOMContentLoaded', function() {    
+            // DOM Elements    
+            const howToPaySection = document.getElementById('howToPaySection');    
+            const howToPayArrow = document.getElementById('howToPayArrow');    
+            const videoContainer = document.getElementById('videoContainer');    
+            const pinItems = document.querySelectorAll('.pin-item');    
+            const checkboxes = document.querySelectorAll('.pin-item .checkbox-container input[type="checkbox"]');    
+            const selectedItemsElement = document.getElementById('selectedItems');    
+            const totalPriceElement = document.getElementById('totalPrice');    
+            const proceedBtn = document.getElementById('proceedBtn');    
+            const paymentSection = document.getElementById('paymentSection');    
+            const paymentForm = document.getElementById('paymentForm');    
+            const submitPaymentBtn = document.getElementById('submitPaymentBtn');    
+            const successOverlay = document.getElementById('successOverlay');    
+            const successTotal = document.getElementById('successTotal');    
+            const successUID = document.getElementById('successUID');    
+            const orderNumber = document.getElementById('orderNumber');    
+            const closeSuccessBtn = document.getElementById('closeSuccessBtn');    
+            
+            // New Copy Element
+            const copyBkashNumberBtn = document.getElementById('copyBkashNumber');
+            const bkashNumberText = document.getElementById('bkashNumberText').textContent.trim(); // The number to copy
+                
+            // State variables    
+            let selectedItems = 0;    
+            let totalPrice = 0;    
+            let selectedPins = [];    
+            let isVideoOpen = false;    
+                
+            // Toggle video tutorial    
+            howToPaySection.addEventListener('click', function(e) {    
+                // Don't trigger if clicking on video itself    
+                if (e.target.tagName === 'IFRAME') return;    
+                    
+                isVideoOpen = !isVideoOpen;    
+                    
+                if (isVideoOpen) {    
+                    videoContainer.classList.add('active');    
+                    howToPayArrow.classList.remove('fa-chevron-down');    
+                    howToPayArrow.classList.add('fa-chevron-up');    
+                } else {    
+                    videoContainer.classList.remove('active');    
+                    howToToPayArrow.classList.remove('fa-chevron-up');    
+                    howToPayArrow.classList.add('fa-chevron-down');    
+                }    
+            });    
+                
+            // Make entire pin item clickable to toggle checkbox    
+            pinItems.forEach(pinItem => {    
+                pinItem.addEventListener('click', function(e) {    
+                    // Don't trigger if clicking on checkbox itself    
+                    if (e.target.type === 'checkbox' || e.target.classList.contains('checkmark')) {    
+                        return;    
+                    }    
+                        
+                    const checkbox = this.querySelector('input[type="checkbox"]');    
+                    checkbox.checked = !checkbox.checked;    
+                        
+                    // Trigger change event manually    
+                    const event = new Event('change');    
+                    checkbox.dispatchEvent(event);    
+                });    
+            });    
+                
+            // Checkbox change handler    
+            checkboxes.forEach(checkbox => {    
+                checkbox.addEventListener('change', function() {    
+                    const pinItem = this.closest('.pin-item');    
+                    const pinId = pinItem.getAttribute('data-id');    
+                    const pinName = pinItem.querySelector('.pin-name').textContent.trim();    
+                    const price = parseInt(pinItem.getAttribute('data-price'));    
+                        
+                    if (this.checked) {    
+                        selectedItems++;    
+                        totalPrice += price;    
+                        pinItem.classList.add('selected');    
+                            
+                        // Add to selected pins array    
+                        selectedPins.push({    
+                            id: pinId,    
+                            name: pinName,    
+                            price: price    
+                        });    
+                    } else {    
+                        selectedItems--;    
+                        totalPrice -= price;    
+                        pinItem.classList.remove('selected');    
+                            
+                        // Remove from selected pins array    
+                        selectedPins = selectedPins.filter(pin => pin.id !== pinId);    
+                    }    
+                        
+                    // Update UI    
+                    selectedItemsElement.textContent = selectedItems;    
+                    totalPriceElement.textContent = totalPrice;    
+                        
+                    // Update proceed button state    
+                    proceedBtn.disabled = selectedItems === 0;    
+                    proceedBtn.style.opacity = selectedItems === 0 ? '0.7' : '1';    
+                });    
+            });    
+                
+            // Proceed to payment button handler    
+            proceedBtn.addEventListener('click', function() {    
+                if (selectedItems === 0) return;    
+                    
+                // Show payment section    
+                paymentSection.classList.add('active');    
+                    
+                // Scroll to payment section    
+                paymentSection.scrollIntoView({ behavior: 'smooth' });    
+            });    
+                
+            // Payment form submission    
+            paymentForm.addEventListener('submit', function(e) {    
+                e.preventDefault();    
+                    
+                const freeFireUID = document.getElementById('freeFireUID').value.trim();    
+                const senderNumber = document.getElementById('senderNumber').value.trim();    
+                const transactionId = document.getElementById('transactionId').value.trim();    
+                    
+                // Simple validation    
+                if (!freeFireUID || !senderNumber || !transactionId) {    
+                    alert('অনুগ্রহ করে পেমেন্টের সমস্ত বিবরণ পূরণ করুন।'); // Updated alert message to Bengali    
+                    return;    
+                }    
+                    
+                // Validate Free Fire UID (simple check)    
+                if (!freeFireUID.match(/^\d{8,12}$/)) {    
+                    alert('অনুগ্রহ করে একটি বৈধ Free Fire UID (৮-১২ সংখ্যা) লিখুন।'); // Updated alert message to Bengali    
+                    return;    
+                }    
+                    
+                // Validate bKash number (simple check)    
+                if (!senderNumber.match(/^01[3-9]\d{8}$/)) {    
+                    alert('অনুগ্রহ করে একটি বৈধ bKash নম্বর (01XXXXXXXXX) লিখুন।'); // Updated alert message to Bengali    
+                    return;    
+                }    
+                    
+                // Validate transaction ID (simple check)    
+                if (transactionId.length < 8) {    
+                    alert('অনুগ্রহ করে একটি বৈধ Transaction ID লিখুন।'); // Updated alert message to Bengali    
+                    return;    
+                }    
+                    
+                // Disable submit button    
+                submitPaymentBtn.disabled = true;    
+                submitPaymentBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> প্রক্রিয়াকরণ চলছে...'; // Updated processing message to Bengali    
+                    
+                // Simulate payment processing    
+                setTimeout(() => {    
+                    // Generate random order number    
+                    const randomOrderNum = Math.floor(10000 + Math.random() * 90000);    
+                    orderNumber.textContent = randomOrderNum;    
+                        
+                    // Update success details    
+                    successTotal.textContent = totalPrice;    
+                    successUID.textContent = freeFireUID;    
+                        
+                    // Show success overlay    
+                    successOverlay.classList.add('active');    
+                        
+                    // Reset form    
+                    paymentForm.reset();    
+                    submitPaymentBtn.disabled = false;    
+                    submitPaymentBtn.innerHTML = '<i class="fas fa-paper-plane"></i> সাবমিট করুন'; // Updated button text to Bengali    
+                        
+                    // Reset selection    
+                    checkboxes.forEach(cb => {    
+                        cb.checked = false;    
+                        cb.dispatchEvent(new Event('change'));    
+                    });    
+                        
+                    // Hide payment section    
+                    paymentSection.classList.remove('active');    
+                        
+                    // Reset proceed button    
+                    proceedBtn.disabled = true;    
+                    proceedBtn.style.opacity = '0.7';    
+                        
+                    // Reset state    
+                    selectedItems = 0;    
+                    totalPrice = 0;    
+                    selectedPins = [];    
+                        
+                }, 2000);    
+            });    
+                
+            // Close success overlay    
+            closeSuccessBtn.addEventListener('click', function() {    
+                successOverlay.classList.remove('active');    
+            });    
+                
+            // Copy bKash number functionality
+            copyBkashNumberBtn.addEventListener('click', function() {
+                // Use Clipboard API if available
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(bkashNumberText).then(() => {
+                        this.classList.remove('fa-copy');
+                        this.classList.add('fa-check');
+                        this.style.color = '#4caf50'; // Green color for success
+                        
+                        setTimeout(() => {
+                            this.classList.remove('fa-check');
+                            this.classList.add('fa-copy');
+                            this.style.color = '#00dbde'; // Reset color
+                        }, 1500);
+                        
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                        alert('কপি করতে ব্যর্থ হয়েছে। ম্যানুয়ালি কপি করুন।');
+                    });
+                } else {
+                    // Fallback for older browsers
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = bkashNumberText;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+
+                    this.classList.remove('fa-copy');
+                    this.classList.add('fa-check');
+                    this.style.color = '#4caf50';
+                        
+                    setTimeout(() => {
+                        this.classList.remove('fa-check');
+                        this.classList.add('fa-copy');
+                        this.style.color = '#00dbde';
+                    }, 1500);
+
+                    alert('নম্বর কপি করা হয়েছে: ' + bkashNumberText);
+                }
+            });
+
+
+            // Add animation to items on page load    
+            pinItems.forEach((item, index) => {    
+                item.style.opacity = '0';    
+                item.style.transform = 'translateX(-10px)';    
+                    
+                setTimeout(() => {    
+                    item.style.transition = 'opacity 0.3s, transform 0.3s';    
+                    item.style.opacity = '1';    
+                    item.style.transform = 'translateX(0)';    
+                }, 50 * index);    
+            });    
+        });    
+    </script>
+
+</body>    
+</html>
